@@ -13,7 +13,9 @@ class Config:
         _raw_db = _raw_db.replace('postgres://', 'postgresql://', 1)
     if not _raw_db and os.environ.get('VERCEL'):
         import shutil
-        _tmp_db = '/tmp/picklehub.db'
+        import tempfile
+        _tmp_dir = tempfile.gettempdir()
+        _tmp_db = os.path.join(_tmp_dir, 'picklehub.db')
         _src_db = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'instance', 'picklehub.db')
         if not os.path.exists(_tmp_db) and os.path.exists(_src_db):
             try:
@@ -35,7 +37,7 @@ class Config:
     # Application Configuration
     APP_NAME = os.environ.get('APP_NAME', 'PickleHub')
     APP_URL = os.environ.get('APP_URL', 'http://localhost:5000')
-    UPLOAD_FOLDER = '/tmp/uploads' if os.environ.get('VERCEL') else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 'uploads')
+    UPLOAD_FOLDER = os.path.join(__import__('tempfile').gettempdir(), 'uploads') if os.environ.get('VERCEL') else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 'uploads')
     MAX_CONTENT_LENGTH = int(os.environ.get('MAX_CONTENT_LENGTH', 16777216))  # 16MB
     
     # Allowed file extensions

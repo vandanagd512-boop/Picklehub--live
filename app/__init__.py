@@ -27,10 +27,13 @@ def create_app(config_class=Config):
     # Register Jinja globals
     app.jinja_env.globals.update(max=max, min=min, timedelta=timedelta, datetime=datetime)
     
-    # Create upload directories
-    os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
-    os.makedirs(os.path.join(app.config['UPLOAD_FOLDER'], 'products'), exist_ok=True)
-    os.makedirs(os.path.join(app.config['UPLOAD_FOLDER'], 'profiles'), exist_ok=True)
+    # Create upload directories safely (serverless environments may be read-only)
+    try:
+        os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+        os.makedirs(os.path.join(app.config['UPLOAD_FOLDER'], 'products'), exist_ok=True)
+        os.makedirs(os.path.join(app.config['UPLOAD_FOLDER'], 'profiles'), exist_ok=True)
+    except OSError:
+        pass
     
     # Register blueprints
     from app.routes.auth import auth_bp
