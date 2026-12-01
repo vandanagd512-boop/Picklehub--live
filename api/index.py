@@ -1,6 +1,7 @@
 import os
 import sys
 import traceback
+from urllib.parse import parse_qsl, urlencode
 
 # Ensure project root is on sys.path for Vercel Python serverless runtime
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,14 +21,30 @@ try:
             print(f"Vercel startup init notice: {init_err}")
 
     class _VercelRootFixMiddleware:
-        """Normalize Vercel rewrite path /api/index to / so Flask home route matches."""
+        """Restore original request path from Vercel rewrite query param __vpath."""
         def __init__(self, wsgi_app):
             self.wsgi_app = wsgi_app
 
         def __call__(self, environ, start_response):
-            path = (environ.get('PATH_INFO') or '').rstrip('/')
-            if path in ('/api/index', '/api/index.py', '/index.py', '/api', ''):
-                environ['PATH_INFO'] = '/'
+            qs = environ.get('QUERY_STRING', '')
+            if '__vpath=' in qs:
+                params = parse_qsl(qs, keep_blank_values=True)
+                vpath = None
+                remaining = []
+                for k, v in params:
+                    if k == '__vpath' and vpath is None:
+                        vpath = v
+                    else:
+                        remaining.append((k, v))
+                if vpath is not None:
+                    if not vpath.startswith('/'):
+                        vpath = '/' + vpath
+                    environ['PATH_INFO'] = vpath
+                    environ['QUERY_STRING'] = urlencode(remaining)
+            else:
+                path = (environ.get('PATH_INFO') or '').rstrip('/')
+                if path in ('/api/index', '/api/index.py', '/index.py', '/api', ''):
+                    environ['PATH_INFO'] = '/'
             return self.wsgi_app(environ, start_response)
 
     _flask_app.wsgi_app = _VercelRootFixMiddleware(_flask_app.wsgi_app)
