@@ -83,6 +83,15 @@ def demo_switch(role):
         return redirect(url_for('main.index'))
     
     user = User.query.filter_by(email=target_email).first()
+    if not user:
+        demo_names = {
+            'customer': 'Demo Customer',
+            'seller': "Grandma's Heritage Kitchen",
+            'admin': 'Store Admin'
+        }
+        AuthService.register(target_email, f'{role}123', demo_names.get(role, 'Demo User'), role, '9876543210')
+        user = User.query.filter_by(email=target_email).first()
+
     if user:
         login_user(user)
         flash(f'Switched to {user.role.capitalize()} account ({user.full_name})', 'success')
