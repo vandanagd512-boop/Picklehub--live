@@ -65,6 +65,46 @@ def create_app(config_class=Config):
     # Error handlers
     from app.utils.error_handlers import register_error_handlers
     register_error_handlers(app)
+
+    # Normalize Vercel rewrite paths (__vpath or /api/index) regardless of entrypoint
+    from urllib.parse import parse_qsl, urlencode
+
+    class _VercelPathFixMiddleware:
+        def __init__(self, wsgi_app):
+            self.wsgi_app = wsgi_app
+
+        def __call__(self, environ, start_response):
+            qs = environ.get('QUERY_STRING', '')
+            if '__vpath=' in qs:
+                params = parse_qsl(qs, keep_blank_values=True)
+                vpath = None
+                remaining = []
+                for k, v in params:
+                    if k == '__vpath' and vpath is None:
+                        vpath = v
+                    else:
+                        remaining.append((k, v))
+                if vpath is not None:
+                    if not vpath.startswith('/'):
+                        vpath = '/' + vpath
+                    environ['PATH_INFO'] = vpath
+                    environ['QUERY_STRING'] = urlencode(remaining)
+            else:
+                path = (environ.get('PATH_INFO') or '').rstrip('/')
+                if path in ('/api/index', '/api/index.py', '/index.py', '/api', ''):
+                    environ['PATH_INFO'] = '/'
+            return self.wsgi_app(environ, start_response)
+
+    app.wsgi_app = _VercelPathFixMiddleware(app.wsgi_app)
+
+    if os.environ.get('VERCEL') or os.environ.get('VERCEL_ENV'):
+        with app.app_context():
+            try:
+                db.create_all()
+                from app.services.seed_service import seed_products_if_empty
+                seed_products_if_empty()
+            except Exception:
+                pass
     
     return app
 
