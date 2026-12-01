@@ -8,10 +8,15 @@ class Config:
     DEBUG = os.environ.get('DEBUG', 'True') == 'True'
     
     # Database Configuration
+    _is_serverless = bool(
+        os.environ.get('VERCEL')
+        or os.environ.get('VERCEL_ENV')
+        or not os.access(os.path.dirname(os.path.abspath(__file__)), os.W_OK)
+    )
     _raw_db = os.environ.get('DATABASE_URL')
     if _raw_db and _raw_db.startswith('postgres://'):
         _raw_db = _raw_db.replace('postgres://', 'postgresql://', 1)
-    if not _raw_db and os.environ.get('VERCEL'):
+    if not _raw_db and _is_serverless:
         import shutil
         import tempfile
         _tmp_dir = tempfile.gettempdir()
@@ -37,7 +42,7 @@ class Config:
     # Application Configuration
     APP_NAME = os.environ.get('APP_NAME', 'PickleHub')
     APP_URL = os.environ.get('APP_URL', 'http://localhost:5000')
-    UPLOAD_FOLDER = os.path.join(__import__('tempfile').gettempdir(), 'uploads') if os.environ.get('VERCEL') else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 'uploads')
+    UPLOAD_FOLDER = os.path.join(__import__('tempfile').gettempdir(), 'uploads') if _is_serverless else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 'uploads')
     MAX_CONTENT_LENGTH = int(os.environ.get('MAX_CONTENT_LENGTH', 16777216))  # 16MB
     
     # Allowed file extensions
