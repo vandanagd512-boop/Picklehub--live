@@ -56,7 +56,7 @@ def dashboard():
 def users():
     page = int(request.args.get('page', 1))
     result = UserService.get_all_users(page=page)
-    return render_template('admin/users.html', users=result['users'], total=result['total'], page=result['page'])
+    return render_template('admin/users.html', users=result['users'], total=result['total'], page=result['page'], per_page=result.get('per_page', 20))
 
 @admin_bp.route('/users/<user_id>/toggle-status', methods=['POST'])
 @login_required

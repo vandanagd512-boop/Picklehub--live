@@ -11,6 +11,16 @@ class Config:
     _raw_db = os.environ.get('DATABASE_URL')
     if _raw_db and _raw_db.startswith('postgres://'):
         _raw_db = _raw_db.replace('postgres://', 'postgresql://', 1)
+    if not _raw_db and os.environ.get('VERCEL'):
+        import shutil
+        _tmp_db = '/tmp/picklehub.db'
+        _src_db = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'instance', 'picklehub.db')
+        if not os.path.exists(_tmp_db) and os.path.exists(_src_db):
+            try:
+                shutil.copy2(_src_db, _tmp_db)
+            except Exception:
+                pass
+        _raw_db = f'sqlite:///{_tmp_db}'
     SQLALCHEMY_DATABASE_URI = _raw_db or 'sqlite:///picklehub.db'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ECHO = DEBUG
@@ -25,7 +35,7 @@ class Config:
     # Application Configuration
     APP_NAME = os.environ.get('APP_NAME', 'PickleHub')
     APP_URL = os.environ.get('APP_URL', 'http://localhost:5000')
-    UPLOAD_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 'uploads')
+    UPLOAD_FOLDER = '/tmp/uploads' if os.environ.get('VERCEL') else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 'uploads')
     MAX_CONTENT_LENGTH = int(os.environ.get('MAX_CONTENT_LENGTH', 16777216))  # 16MB
     
     # Allowed file extensions

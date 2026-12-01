@@ -4,10 +4,10 @@
 
 {% block content %}
 <!-- Hero Section -->
-<section style="padding: 4rem 2rem; text-align: center; background: var(--gradient); color: white; margin-bottom: 3rem;">
+<section style="padding: 3rem 1.25rem; text-align: center; background: var(--gradient); color: white; margin-bottom: 2.5rem;">
     <div class="container" style="padding: 0;">
-        <h1 style="font-size: 3rem; margin-bottom: 1rem; font-weight: 800;">Discover Authentic Homemade Pickles</h1>
-        <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Support local artisans and enjoy traditional flavors from across India</p>
+        <h1 style="font-size: clamp(1.8rem, 5vw, 3rem); margin-bottom: 1rem; font-weight: 800; line-height: 1.2;">Discover Authentic Homemade Pickles</h1>
+        <p style="font-size: clamp(0.98rem, 2.5vw, 1.2rem); margin-bottom: 2rem; opacity: 0.9;">Support local artisans and enjoy traditional flavors from across India</p>
         <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
             <a href="{{ url_for('main.search') }}" class="btn" style="background: white; color: var(--accent); justify-content: center;">
                 <i class="fas fa-search"></i> Explore Pickles

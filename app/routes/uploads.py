@@ -59,7 +59,10 @@ def serve_product_image(filename):
     """Serve uploaded product images"""
     try:
         product_folder = os.path.join(current_app.config['UPLOAD_FOLDER'], 'products')
-        return send_from_directory(product_folder, filename)
+        if os.path.exists(os.path.join(product_folder, filename)):
+            return send_from_directory(product_folder, filename)
+        static_products = os.path.abspath(os.path.join(current_app.root_path, '..', 'static', 'uploads', 'products'))
+        return send_from_directory(static_products, filename)
     except Exception as e:
         return jsonify({'success': False, 'message': 'Image not found'}), 404
 

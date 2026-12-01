@@ -13,7 +13,8 @@ login_manager.login_message = 'Please log in to access this page.'
 csrf = CSRFProtect()
 
 def create_app(config_class=Config):
-    app = Flask(__name__)
+    static_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'static'))
+    app = Flask(__name__, static_folder=static_dir, static_url_path='/static')
     app.config.from_object(config_class)
     
     # Initialize extensions
