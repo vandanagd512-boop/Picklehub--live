@@ -168,15 +168,22 @@
 }
 
 @media (max-width: 768px) {
+    .zomato-tracker-hero {
+        padding: 1.25rem;
+    }
+    .eta-card-box {
+        width: 100% !important;
+        text-align: left !important;
+    }
     .stepper-container {
         flex-direction: column;
-        gap: 1.5rem;
-        padding-left: 2rem;
+        gap: 1.25rem;
+        padding-left: 1rem;
     }
     .stepper-progress-line-bg, .stepper-progress-line-fill {
         top: 0;
         bottom: 0;
-        left: 36px;
+        left: 40px;
         width: 3px;
         height: 100%;
     }
@@ -185,6 +192,10 @@
         flex-direction: row;
         text-align: left;
         gap: 1rem;
+    }
+    .step-icon-circle {
+        margin-bottom: 0;
+        flex-shrink: 0;
     }
 }
 </style>
@@ -269,7 +280,7 @@
             </div>
             
             <!-- Estimated Time Card (Dynamic Zomato/Swiggy Style) -->
-            <div style="background: var(--bg-primary); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; min-width: 220px; text-align: right;">
+            <div class="eta-card-box" style="background: var(--bg-primary); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; min-width: 220px; text-align: right;">
                 <span id="etaLabel" style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; letter-spacing: 0.5px; display: block; margin-bottom: 0.25rem;">
                     <i class="fas {{ eta_icon|default('fa-calendar-check') }}" style="color: {{ eta_color|default('var(--accent)') }};"></i> {{ eta_title|default('Estimated Delivery') }}
                 </span>

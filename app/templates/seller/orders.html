@@ -291,7 +291,7 @@
                 <h4 style="margin: 0 0 0.75rem 0; font-size: 0.95rem; color: #8b5cf6;">
                     <i class="fas fa-truck"></i> Enter Courier & Tracking Details for Order #{{ order.id[:8] }}
                 </h4>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) 130px; gap: 0.75rem; align-items: flex-end;">
+                <div class="mobile-stack-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) 130px; gap: 0.75rem; align-items: flex-end;">
                     <div>
                         <label style="display: block; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.2rem;">Courier Partner</label>
                         <select name="courier_name" id="courier_{{ order.id }}" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-card); color: var(--text-primary); font-size: 0.88rem;">

@@ -871,11 +871,12 @@
     .modal-img  { height: 220px; border-radius: 0; }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
     .products-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 0.75rem;
+        grid-template-columns: 1fr;
+        gap: 1rem;
     }
+    .card-image-wrap { height: 200px; }
 }
 </style>
 {% endblock %}
