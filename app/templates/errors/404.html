@@ -9,7 +9,8 @@
             404
         </div>
         <h1 style="font-size: 2rem; margin-bottom: 1rem;">Page Not Found</h1>
-        <p style="color: var(--text-secondary); margin-bottom: 2rem;">The page you're looking for doesn't exist or has been moved.</p>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">The page you're looking for doesn't exist or has been moved.</p>
+        <p style="color: var(--text-secondary); font-size: 0.78rem; opacity: 0.7; margin-bottom: 1.5rem;">Requested path: <code>{{ request.path }}</code></p>
         <a href="{{ url_for('main.index') }}" class="btn btn-primary" style="justify-content: center;">
             <i class="fas fa-home"></i> Go Home
         </a>

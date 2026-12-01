@@ -25,8 +25,8 @@ try:
             self.wsgi_app = wsgi_app
 
         def __call__(self, environ, start_response):
-            path = environ.get('PATH_INFO', '')
-            if path in ('/api/index', '/api/index.py', ''):
+            path = (environ.get('PATH_INFO') or '').rstrip('/')
+            if path in ('/api/index', '/api/index.py', '/index.py', '/api', ''):
                 environ['PATH_INFO'] = '/'
             return self.wsgi_app(environ, start_response)
 
